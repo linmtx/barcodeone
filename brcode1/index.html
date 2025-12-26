@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+    <title>Gerador de código de barras</title>
+
+    <style>
+
+        .campo-condicional {
+            display: none;
+        }
+
+        @media print {
+    body * {
+        visibility: hidden; /* Oculta tudo */
+    }
+
+    #barcode, #barcode * {
+        visibility: visible; /* Mostra apenas o código de barras */
+    }
+
+    #barcode {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    button {
+        display: none !important; /* Esconde botões */
+    }
+}
+
+
+    </style>
+
+</head>
+
+<body>
+
+    <div id="container-logos">
+<img src="img/polo_pb.png" alt="logo Polo" class="logo">
+</div>
+
+
+<div class="INFO_INICIAIS">
+    <h1>EMISSÃO DE CÓDIGO DE BARRAS</h1>
+    
+
+<form id="Formulario">
+<label>TIPO:
+
+    <select id="TIPO">
+
+        <option value="">Selecione</option>
+        <option value="U">Uniforme</option>
+        <option value="H">Higiene</option>
+        <option value="B">Brinde</option>
+        <option value="P">Papelaria</option>
+        <option value="E">EPI</option>
+        <option value="F">Ferramenta de trabalho</option>
+        <option value="M">Itens de manutenção</option>
+    </select>
+
+</label>
+
+  <div id="campos-uniformes" class="campo-condicional">
+<label>MODELO DE UNIFORME:
+
+  
+
+    <select id="MODELO_UNIFORME">
+
+        <option value="">Selecione</option>
+        <option value="CA">Camiseta</option>
+        <option value="MO">Moletom</option>
+        <option value="CL">Calça</option>
+        <option value="RT">Regata</option>
+        <option value="BM">Bermuda</option>
+
+
+    </select>
+</label>
+
+
+<label>TAMANHO DE UNIFORME:
+    
+
+    <select id="TAMANHO_UNIFORME">
+
+        <option value="">Selecione</option>
+        <option value="PQ">P</option>
+        <option value="MD">M</option>
+        <option value="GR">G</option>
+        <option value="GG">GG</option>
+        <option value="XG">XGG</option>
+        <option value="G1">G1</option>
+        <option value="G2">G2</option>
+        <option value="G3">G3</option>
+
+        </select>
+</label>
+
+<label>COR DE UNIFORME:
+
+    <select id="COR_UNIFORME">
+
+        <option value="">Selecione</option>
+        <option value="#FFFF00#FFFF00">Amarelo</option>
+        <option value="#0000FF#0000FF">Azul</option>
+        <option value="#FFFFFF#FFFFFF">Branco</option>
+        <option value="#C0C0C0#C0C0C0">Cinza</option>
+        <option value="#FF7F00#FF7F00">Laranja</option>
+        <option value="#A62A2A#A62A2A">Marrom</option>
+        <option value="#000000#000000">Preto</option>
+        <option value="#FF6EC7#FF6EC7">Rosa</option>
+        <option value="#00FF00#00FF00">Verde</option>
+        <option value="#2F4F2F#2F4F2F">Verde Escuro</option>
+        <option value="#FF0000#FF0000">Vermelho</option>
+        <option value="#FFD700#FFD700">Dourado</option>
+        <option value="#000000#C0C0C0">Preto com Prata</option>
+        <option value="#000000#FFD700">Preto com Dourado</option>
+        
+
+
+    </select>
+
+</label>
+
+</div>
+
+<div id="campos-ferramentas" class="campo-condicional">
+
+<label>FERRAMENTAS DE TRABALHO:
+    
+
+    <select id="FERRAMENTAS">
+
+        <option value="">Selecione</option>
+        <option value="RD">Rádio</option>
+        <option value="ET">Estilete</option>
+        <option value="LA">Lâmina para Estilete</option>
+        <option value="CN">Canetão</option>
+        <option value="PA">Prancheta</option>
+
+        </select>
+</label>
+
+</div>
+
+<div id="campos-epi" class="campo-condicional">
+
+<label>EPI:
+    
+
+    <select id="EPI">
+
+        <option value="">Selecione</option>
+        <option value="CO">Colete</option>
+        <option value="ET">Estilete</option>
+        <option value="CP">Capacete</option>
+        <option value="LP">Luva P</option>
+        <option value="LM">Luva M</option>
+        <option value="LG">Luva G</option>
+        
+
+        </select>
+</label>
+
+</div>
+
+<div id="campos-higiene" class="campo-condicional">
+
+<label>ITENS PARA HIGIENE:
+    
+
+    <select id="HIGIENE">
+
+        <option value="">Selecione</option>
+        <option value="DTR">Detergente</option>
+        <option value="DSF">Desinfetante</option>
+        <option value="PPH">Papel higiênico</option>
+        <option value="PPT">Papel toalha</option>
+        <option value="ASN">Água Sanitária</option>
+        <option value="PPR">Pano de Prato</option>
+        <option value="PLP">Pano de Limpeza</option>
+        <option value="PCH">Pano de Chão</option>
+        <option value="S10">Saco de lixo 10L</option>
+        <option value="S30">Saco de lixo 30L</option>
+        <option value="S50">Saco de lixo 50L</option>
+        <option value="100">Saco de lixo 100L</option>
+        <option value="150">Saco de lixo 150L</option>
+        <option value="BAR">Bom ar</option>
+        <option value="BAS">Bom ar - Dispenser de sala</option>
+        <option value="BAB">Bom ar - dispenser banheiro</option>
+        <option value="PST">Pastilha Sanitária</option>
+
+        </select>
+</label>
+
+</div>
+
+<div id="campos-papelaria" class="campo-condicional">
+
+<label>ITENS DE PAPELARIA: 
+    
+
+    <select id="PAPELARIA">
+
+        <option value="">Selecione</option>
+        <option value="CNPR">Caneta preta</option>
+        <option value="CNAZ">Caneta Azul</option>
+        <option value="CNPL">Caneta Polo</option>
+        <option value="PIGR">Post-It Grande</option>
+        <option value="PIPQ">Post-It Pequeno</option>
+        <option value="PINE">Post-It Neon</option>
+        <option value="MTVR">Marca Texto Vermelho</option>
+        <option value="MTAM">Marca Texto Amarelo</option>
+        <option value="MTAZ">Marca Texto Azul</option>
+        <option value="PIAA">Pilha AA</option>
+        <option value="PAAA">Pilha AAA</option>
+
+        </select>
+</label>
+
+</div>
+
+<div id="campos-brindes" class="campo-condicional">
+
+
+
+<label>TIPO DE BRINDE:
+
+    
+    <select id="TIPO_DE_BRINDE">
+
+        <option value="">Selecione</option>
+        <option value="AGD">Agenda</option>
+        <option value="CPD">Camiseta Preta com Dourado</option>
+        <option value="CPP">Camiseta Preta com Prata</option>
+        <option value="BNE">Boné Euro Team</option>
+        <option value="SCP">Sacola Preta</option>
+        <option value="GRT">Garrafa Termica</option>
+        <option value="MCH">Mochila Preta Euro</option>
+        <option value="CPL">Caneta Polo</option>
+        <option value="BAG">BAG Branca</option>
+        <option value="KIT">Kit Montado</option>
+        <option value="CPA">Copo Azul Euro</option>
+        <option value="CHV">Chaveiro Abridor</option>
+
+
+    </select>
+</label>
+ 
+</div>
+
+<div id="campos-manutencao" class="campo-condicional">
+
+<label>ITENS PARA MANUTENÇÃO:
+
+    
+    <select id="TIPO_DE_MANUTENCAO">
+
+        <option value="">Selecione</option>
+        <option value="LPD">Lâmpada</option>
+        <option value="IT2">Item 2</option>
+        <option value="IT3">Item 3</option>
+        <option value="IT4">Item 4</option>
+        <option value="IT5">Item 5</option>
+        <option value="IT6">Item 6</option>
+        <option value="IT7">Item 7</option>
+        
+
+
+    </select>
+</label>
+ 
+</div>
+
+
+<button type="submit">Gerar código de barras</button>
+</form>
+
+
+
+    <div id="Result">
+
+        <p><strong>Código</strong> <span id="codigo"></span></p>
+        <svg id="barcode"></svg>
+        <button id="btn-imprimir">Imprimir código de barras</button>
+
+
+
+    </div>
+ 
+
+
+<script>
+    document.getElementById('btn-imprimir').addEventListener('click', function () {
+        window.print();
+    });
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+
+<script src="script.js"></script>
+    
+ 
+</body>
+</html>
